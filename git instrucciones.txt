@@ -1,0 +1,10 @@
+cd "C:\Proyectos\01 PORTAFOLIO COMERCIAL\08 GESTION HUMANA\ud-prod-clima-laboral"
+git fetch --all --prune
+git checkout main
+git pull origin main
+
+
+cd "C:\Proyectos\01 PORTAFOLIO COMERCIAL\08 GESTION HUMANA\ud-prod-clima-laboral"
+git fetch --all --prune
+git checkout main
+git pull origin main

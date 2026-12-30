@@ -1,0 +1,129 @@
+﻿swagger: "2.0"
+
+info:
+  title: "konecta-pulso-api"
+  description: "API Gateway para conectar Firebase Hosting (gestion-humana-login) con konecta-pulso en Cloud Run"
+  version: "1.0.0"
+
+# Reemplazar por el valor de:
+# gcloud api-gateway apis describe konecta-pulso-api --project=kn-co-aids-bienestar --format="value(managedService)"
+host: "gestion-humana-3ndsr20jvmt7x.apigateway.kn-co-aids-bienestar.cloud.goog"
+
+schemes:
+  - https
+
+produces:
+  - application/json
+  - text/html
+
+# Debe ser idÃ©ntico a "host"
+x-google-endpoints:
+  - name: "gestion-humana-3ndsr20jvmt7x.apigateway.kn-co-aids-bienestar.cloud.goog"
+    allowCors: true
+
+x-google-backend:
+  address: "https://konecta-pulso-1006091871924.us-central1.run.app"
+  path_translation: APPEND_PATH_TO_ADDRESS
+  deadline: 60.0
+
+securityDefinitions:
+  firebase:
+    authorizationUrl: ""
+    flow: "implicit"
+    type: "oauth2"
+    x-google-issuer: "https://securetoken.google.com/kn-co-aids-bienestar"
+    x-google-jwks_uri: "https://www.googleapis.com/service_accounts/v1/metadata/x509/securetoken@system.gserviceaccount.com"
+    x-google-audiences: "kn-co-aids-bienestar"
+
+security:
+  - firebase: []
+
+paths:
+  /:
+    options:
+      summary: CORS preflight raiz
+      operationId: optionsRoot
+      security: []
+      responses:
+        "200":
+          description: OK
+    get:
+      summary: Carga inicial HTML de la aplicacion
+      operationId: getRoot
+      responses:
+        "200":
+          description: OK
+
+  /api/auth/login-audit:
+    options:
+      summary: CORS preflight auditoria login
+      operationId: optionsLoginAudit
+      security: []
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Registrar intento fallido o exitoso de autenticacion en BigQuery
+      operationId: postLoginAudit
+      security: []
+      responses:
+        "200":
+          description: OK
+
+  /{ruta=**}:
+    options:
+      summary: CORS preflight global para archivos estaticos y API
+      operationId: optionsAll
+      security: []
+      parameters:
+        - name: ruta
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+    get:
+      summary: Archivos estaticos (CSS, JS, SVG, PNG) y endpoints GET
+      operationId: getAll
+      parameters:
+        - name: ruta
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Endpoints POST del backend
+      operationId: postAll
+      parameters:
+        - name: ruta
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+    put:
+      summary: Endpoints PUT del backend
+      operationId: putAll
+      parameters:
+        - name: ruta
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK
+    delete:
+      summary: Endpoints DELETE del backend
+      operationId: deleteAll
+      parameters:
+        - name: ruta
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: OK

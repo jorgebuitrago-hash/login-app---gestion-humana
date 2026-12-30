@@ -1,0 +1,16 @@
+﻿# Secretos y configuracion local
+.env
+.env.*
+!.env.example
+public/config.js
+deploy-local.txt
+deploy.ps1
+Untitled-1.txt
+snapshot_proyecto*.txt
+
+# Dependencias y artefactos
+node_modules/
+__pycache__/
+*.py[cod]
+*.exe
+*.log
